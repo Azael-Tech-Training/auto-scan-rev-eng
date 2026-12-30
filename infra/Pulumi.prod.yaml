@@ -1,0 +1,11 @@
+config:
+  autos-scan-infra:serverUuid: ty1t7svo5wcrak9zwhqumrmh
+  autos-scan-infra:domain: http://autos-scan.alacranium.com
+  autos-scan-infra:dockerImage: ghcr.io/azael-tech-training/auto-scan-rev-eng
+  autos-scan-infra:imageTag: latest
+  autos-scan-infra:memoryLimit: 128m
+  autos-scan-infra:cacheTtl: 2m
+  autos-scan-infra:umamiWebsiteId: ea1b20cb-aedf-4433-b323-db7de9bc9a50
+  autos-scan-infra:deployRevision: initial
+  autos-scan-infra:triggerDeploy: "true"
+encryptionsalt: v1:t0QYOCl//Bc=:v1:G2gqKZl7F7AlsSi0:ZJrC052882uekJFW3jYU0zCyGDVgkA==

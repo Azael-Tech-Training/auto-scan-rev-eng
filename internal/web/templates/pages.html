@@ -1,0 +1,507 @@
+{{define "page_home"}}
+<section class="hero" data-signals:q="''" data-signals:pt="''">
+  <div class="stack-s">
+    <span class="badge" style="align-self:start; background: oklch(1 0 none / 0.14); color: oklch(0.98 0 none);">
+      {{len .Catalog.Makes}} marcas · {{.Catalog.TotalModels}} modelos · HTTP en vivo
+    </span>
+    <h1>Diagnóstico automotriz, diagramas de fusibles y fallas reales</h1>
+    <p>Busca cualquier marca, modelo, síntoma mecánico, luz testigo o diagrama de fusibles. Respuestas instantáneas sobre datos reales de Opinautos sin anuncios ni rastreadores.</p>
+  </div>
+
+  <div class="search-box" data-indicator:searching>
+    <form class="search-row" action="/buscar" method="get" data-on:submit__prevent="@post('/sse/smart-search')">
+      <label class="sr-only" for="global-search">Buscar modelo, problema o fusible</label>
+      <input id="global-search" name="q" type="search" class="search-input"
+        placeholder="Ej: Nissan Versa no arranca, fusibles Jetta 2015, Aveo manual..."
+        autocomplete="off"
+        data-bind:q
+        data-on:input__debounce.180ms="@get('/sse/autocomplete')">
+      <button type="submit" class="btn btn--primary">
+        <span data-show="!$searching">Buscar</span>
+        <span data-show="$searching">Buscando...</span>
+      </button>
+    </form>
+
+    <div id="smart-search-status" aria-live="polite"></div>
+    {{template "frag_autocomplete" .Autocomplete}}
+  </div>
+
+  <div class="chip-row" aria-label="Búsquedas rápidas">
+    <a class="chip" href="/ford/ecosport/info/fusibles/2014/mexico" style="background:oklch(1 0 none / 0.12); color:oklch(0.98 0 none); border-color:oklch(1 0 none / 0.25);">Fusibles EcoSport 2014</a>
+    <a class="chip" href="/nissan/versa/info/fusibles/2026" style="background:oklch(1 0 none / 0.12); color:oklch(0.98 0 none); border-color:oklch(1 0 none / 0.25);">Fusibles Versa 2026</a>
+    <a class="chip" href="/volkswagen/jetta/info/fusibles/2015" style="background:oklch(1 0 none / 0.12); color:oklch(0.98 0 none); border-color:oklch(1 0 none / 0.25);">Fusibles Jetta 2015</a>
+    <a class="chip" href="/nissan/versa/defectos" style="background:oklch(1 0 none / 0.12); color:oklch(0.98 0 none); border-color:oklch(1 0 none / 0.25);">Fallas Nissan Versa</a>
+    <a class="chip" href="/nissan/versa/comparar/volkswagen/jetta" style="background:oklch(1 0 none / 0.12); color:oklch(0.98 0 none); border-color:oklch(1 0 none / 0.25);">Versa vs Jetta</a>
+  </div>
+</section>
+
+<section class="stack-m">
+  <div class="section-head">
+    <h2>Marcas más consultadas</h2>
+    <a class="btn" href="/elegirmarca">Ver las {{len .Catalog.Makes}} marcas</a>
+  </div>
+  <div class="grid-compact">
+    {{range .FeaturedMakes}}
+    <article class="brand-tile card--interactive">
+      <img class="brand-logo" src="{{.LogoURL}}" alt="" width="36" height="36">
+      <div class="brand-meta">
+        <strong><a class="card-link" href="/{{.Slug}}/elegirmodelo">{{.Name}}</a></strong>
+        <span>{{len .Models}} modelos</span>
+      </div>
+    </article>
+    {{end}}
+  </div>
+</section>
+
+<section class="stack-m" data-signals:cq="''" data-signals:cpt="''">
+  <div class="section-head">
+    <h2>Explorar catálogo por tren motriz</h2>
+    <div class="chip-row" role="group" aria-label="Filtrar por tren motriz">
+      <button type="button" class="chip" data-class:chip--active="$cpt === ''" data-on:click="$cpt = ''; @get('/sse/catalog')">Todos</button>
+      {{range .Catalog.Powertrains}}
+      <button type="button" class="chip" data-class:chip--active="$cpt === '{{.}}'" data-on:click="$cpt = '{{.}}'; @get('/sse/catalog')">{{.}}</button>
+      {{end}}
+    </div>
+  </div>
+  <div class="search-row">
+    <label class="sr-only" for="catalog-filter">Filtrar catálogo de vehículos</label>
+    <input id="catalog-filter" type="search" class="search-input" placeholder="Filtrar entre {{.Catalog.TotalModels}} modelos (ej. Corolla, Civic, Prius, Model 3)..."
+      data-bind:cq
+      data-on:input__debounce.180ms="@get('/sse/catalog')">
+  </div>
+  {{template "frag_catalog_grid" .CatalogGrid}}
+</section>
+{{end}}
+
+{{define "page_brands"}}
+<section class="stack-m" data-signals:bq="''">
+  <div class="section-head">
+    <div>
+      <h1>Todas las marcas automotrices</h1>
+      <p class="meta-pill">{{len .Catalog.Makes}} fabricantes y {{.Catalog.TotalModels}} modelos disponibles en tiempo real.</p>
+    </div>
+    <a class="btn" href="/elegirmarca?refresh=1">Actualizar HTTP</a>
+  </div>
+
+  <div class="grid-compact">
+    {{range .Catalog.Makes}}
+    <article class="brand-tile card--interactive">
+      <img class="brand-logo" src="{{.LogoURL}}" alt="" width="36" height="36" loading="lazy">
+      <div class="brand-meta">
+        <strong><a class="card-link" href="/{{.Slug}}/elegirmodelo">{{.Name}}</a></strong>
+        <span>{{len .Models}} modelos</span>
+      </div>
+    </article>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+{{define "page_brand_models"}}
+<section class="stack-m" data-signals:cq="''" data-signals:cpt="''" data-signals:cmake="'{{.Make.Slug}}'">
+  <div class="model-header">
+    <img src="{{.Make.LogoURL}}" alt="Logo de {{.Make.Name}}" width="48" height="48">
+    <div style="flex:1 1 16rem;">
+      <h1>Modelos de {{.Make.Name}}</h1>
+      <p class="meta-pill">{{len .Make.Models}} modelos registrados en Opinautos.</p>
+    </div>
+    <a class="btn" href="/elegirmarca">Cambiar marca</a>
+  </div>
+
+  <div class="search-row">
+    <label class="sr-only" for="model-filter">Filtrar modelos de {{.Make.Name}}</label>
+    <input id="model-filter" type="search" class="search-input" placeholder="Buscar modelo de {{.Make.Name}}..."
+      data-bind:cq
+      data-on:input__debounce.160ms="@get('/sse/catalog')">
+  </div>
+
+  {{template "frag_catalog_grid" .CatalogGrid}}
+</section>
+{{end}}
+
+{{define "page_model_hub"}}
+{{template "model_chrome" .Chrome}}
+
+<section class="stack-m">
+  <h2>Herramientas de diagnóstico e información</h2>
+  <div class="grid-cards">
+    {{range .Hub.Sections}}
+    <article class="card card--interactive">
+      <h3><a class="card-link" href="{{.Path}}">{{.Title}}</a></h3>
+      <p class="meta-pill">{{.Description}}</p>
+    </article>
+    {{end}}
+  </div>
+</section>
+
+{{if .Hub.RecentDefects}}
+<section class="stack-m">
+  <div class="section-head">
+    <h2>Reportes recientes de fallas</h2>
+    <a class="btn" href="/{{.Hub.MakeSlug}}/{{.Hub.ModelSlug}}/defectos">Ver todos los problemas</a>
+  </div>
+  <div class="grid-cards">
+    {{range .Hub.RecentDefects}}
+      {{template "frag_defect_card" .}}
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+{{if .Hub.PopularComparisons}}
+<section class="stack-m">
+  <h2>Comparaciones populares</h2>
+  <div class="chip-row">
+    {{range .Hub.PopularComparisons}}
+    <a class="chip" href="{{.Path}}">{{$.Hub.ModelName}} vs {{.Label}}</a>
+    {{end}}
+  </div>
+</section>
+{{end}}
+{{end}}
+
+{{define "page_defects"}}
+{{template "model_chrome" .Chrome}}
+
+{{if .Defects.PopularTags}}
+<section class="stack-s">
+  <h2>Filtrar por subsistema</h2>
+  <div class="chip-row">
+    <a class="chip{{if eq .Defects.Tag ""}} chip--active{{end}}" href="/{{.Defects.MakeSlug}}/{{.Defects.ModelSlug}}/defectos">Todos</a>
+    {{range .Defects.PopularTags}}
+    <a class="chip{{if eq $.Defects.Tag .Slug}} chip--active{{end}}" href="{{.Path}}">{{.Name}}</a>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+<section class="stack-m">
+  <div class="section-head">
+    <h2>{{if .Defects.Tag}}Reportes etiquetados: {{.Defects.Tag}}{{else}}Reportes de propietarios (Página {{.Defects.Page}}){{end}}</h2>
+    <span class="meta-pill">{{len .Defects.Items}} reportes cargados</span>
+  </div>
+  {{if .Defects.Items}}
+  <div class="grid-cards">
+    {{range .Defects.Items}}
+      {{template "frag_defect_card" .}}
+    {{end}}
+  </div>
+  {{else}}
+  <div class="card"><p>No se encontraron reportes de fallas en esta página.</p></div>
+  {{end}}
+
+  <nav class="section-head" aria-label="Paginación de reportes">
+    {{if gt .Defects.Page 1}}
+    <a class="btn" href="/{{.Defects.MakeSlug}}/{{.Defects.ModelSlug}}/defectos{{if .Defects.Tag}}/{{.Defects.Tag}}{{end}}?pag={{sub .Defects.Page 1}}">← Página anterior</a>
+    {{else}}<span></span>{{end}}
+    {{if .Defects.HasNext}}
+    <a class="btn btn--primary" href="/{{.Defects.MakeSlug}}/{{.Defects.ModelSlug}}/defectos{{if .Defects.Tag}}/{{.Defects.Tag}}{{end}}?pag={{.Defects.NextPage}}">Página siguiente →</a>
+    {{end}}
+  </nav>
+</section>
+{{end}}
+
+{{define "page_defect_detail"}}
+{{template "model_chrome" .Chrome}}
+
+<article class="card stack-m">
+  <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+    {{if .Detail.Summary.IsSolved}}<span class="badge badge--success">Problema solucionado</span>{{end}}
+    {{if .Detail.Summary.VehicleInfo}}<span class="badge">{{.Detail.Summary.VehicleInfo}}</span>{{end}}
+    {{if .Detail.Summary.Author}}<span class="meta-pill">Reportado por {{.Detail.Summary.Author}}{{if .Detail.Summary.AuthorCountry}} ({{.Detail.Summary.AuthorCountry}}){{end}}{{if .Detail.Summary.DateRelative}} · {{.Detail.Summary.DateRelative}}{{end}}</span>{{end}}
+  </div>
+
+  <div class="prose">
+    {{range .Detail.BodyParagraphs}}<p>{{.}}</p>{{end}}
+  </div>
+
+  {{if .Detail.Summary.Tags}}
+  <div class="chip-row">
+    {{range .Detail.Summary.Tags}}
+    <a class="chip" href="{{.Path}}">{{.Name}}</a>
+    {{end}}
+  </div>
+  {{end}}
+</article>
+
+<section class="stack-m">
+  <h2>Respuestas de la comunidad ({{len .Detail.Comments}})</h2>
+  {{if .Detail.Comments}}
+  <div class="stack-s">
+    {{range .Detail.Comments}}
+    <article class="card"{{if .IsSolution}} style="border-color: var(--accent);"{{end}}>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+        <strong>{{.Author}}</strong>
+        {{if .IsSolution}}<span class="badge badge--success">Solución verificada</span>{{end}}
+        {{if .DateRelative}}<span class="meta-pill">{{.DateRelative}}</span>{{end}}
+        {{if .Votes}}<span class="badge" style="margin-inline-start:auto;">{{.Votes}} votos útiles</span>{{end}}
+      </div>
+      <p>{{.Body}}</p>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <div class="card"><p>Este reporte aún no tiene respuestas publicadas.</p></div>
+  {{end}}
+</section>
+{{end}}
+
+{{define "page_fusibles_index"}}
+{{template "model_chrome" .Chrome}}
+
+<section class="stack-m">
+  <h2>Selecciona el año del {{.FuseIndex.MakeName}} {{.FuseIndex.ModelName}}</h2>
+  {{if .FuseIndex.Years}}
+  <div class="grid-compact">
+    {{range .FuseIndex.Years}}
+    <article class="card card--interactive">
+      <h3><a class="card-link" href="{{.Path}}">{{.Year}}</a></h3>
+      <p class="meta-pill">{{.Label}}</p>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <div class="card"><p>No hay diagramas de fusibles registrados para este modelo.</p></div>
+  {{end}}
+</section>
+{{end}}
+
+{{define "page_fusibles_year"}}
+{{template "model_chrome" .Chrome}}
+
+<section class="stack-m">
+  <div class="card stack-s">
+    <div class="search-row" style="align-items:end;">
+      <div class="stack-s" style="flex:1 1 16rem; gap:0.35rem;">
+        <label for="fuse-search"><strong>Buscar y resaltar fusible, amperaje o circuito en el diagrama</strong></label>
+        <input id="fuse-search" type="search" class="search-input"
+          placeholder="Ej: aire acondicionado, luces, arranque, 15A, R1, #5..."
+          autocomplete="off">
+      </div>
+
+      {{if .FusePage.Years}}
+      <form class="stack-s" style="gap:0.35rem;" method="get" action="/ir-fusible">
+        <label for="fuse-year-select"><strong>Cambiar año / versión</strong></label>
+        <div style="display:flex; gap:0.5rem;">
+          <select id="fuse-year-select" name="path" class="select-field">
+            {{range .FusePage.Years}}
+            <option value="{{.Path}}" {{if eq .Year $.FusePage.Year}}selected{{end}}>{{.Label}}</option>
+            {{end}}
+          </select>
+          <button type="submit" class="btn">Ir</button>
+        </div>
+      </form>
+      {{end}}
+    </div>
+  </div>
+
+  {{template "frag_fusebox_workspace" .Workspace}}
+</section>
+{{end}}
+
+{{define "page_warning_lights"}}
+{{template "model_chrome" .Chrome}}
+
+<section class="stack-m" data-signals:lq="''" data-signals:lrisk="0">
+  <div class="card stack-s">
+    <div class="search-row">
+      <label class="sr-only" for="lights-search">Buscar luz testigo</label>
+      <input id="lights-search" type="search" class="search-input"
+        placeholder="Buscar testigo (ej. ABS, motor, aceite, batería, bolsa de aire)..."
+        data-bind:lq
+        data-on:input__debounce.150ms="@get('/sse/lights-filter?make={{.LightsPage.MakeSlug}}&model={{.LightsPage.ModelSlug}}')">
+    </div>
+    <div class="chip-row" role="group" aria-label="Filtrar por nivel de riesgo">
+      <button type="button" class="chip" data-class:chip--active="$lrisk === 0" data-on:click="$lrisk = 0; @get('/sse/lights-filter?make={{.LightsPage.MakeSlug}}&model={{.LightsPage.ModelSlug}}')">Todas ({{len .LightsPage.Lights}})</button>
+      <button type="button" class="chip" data-class:chip--active="$lrisk === 3" data-on:click="$lrisk = 3; @get('/sse/lights-filter?make={{.LightsPage.MakeSlug}}&model={{.LightsPage.ModelSlug}}')">Riesgo alto</button>
+      <button type="button" class="chip" data-class:chip--active="$lrisk === 2" data-on:click="$lrisk = 2; @get('/sse/lights-filter?make={{.LightsPage.MakeSlug}}&model={{.LightsPage.ModelSlug}}')">Riesgo medio</button>
+      <button type="button" class="chip" data-class:chip--active="$lrisk === 1" data-on:click="$lrisk = 1; @get('/sse/lights-filter?make={{.LightsPage.MakeSlug}}&model={{.LightsPage.ModelSlug}}')">Informativas</button>
+    </div>
+  </div>
+
+  {{template "frag_lights_list" .LightsFrag}}
+</section>
+{{end}}
+
+{{define "page_guides"}}
+{{template "model_chrome" .Chrome}}
+
+<section class="stack-m">
+  <p class="meta-pill">{{.Guides.TotalGuides}} guías prácticas agrupadas en {{len .Guides.Groups}} categorías.</p>
+  {{range .Guides.Groups}}
+  <section class="stack-s">
+    <h2>{{.Category}}</h2>
+    <div class="grid-cards">
+      {{range .Items}}
+      <article class="card card--interactive">
+        {{if .ThumbURL}}<img class="thumb-16x9" src="{{.ThumbURL}}" alt="" width="320" height="180" loading="lazy">{{end}}
+        <h3><a class="card-link" href="{{.Path}}">{{.Title}}</a></h3>
+      </article>
+      {{end}}
+    </div>
+  </section>
+  {{end}}
+</section>
+{{end}}
+
+{{define "page_guide_detail"}}
+{{template "model_chrome" .Chrome}}
+
+<article class="card stack-m">
+  {{if .Guide.HeroImg}}
+  <img class="thumb-16x9" src="{{.Guide.HeroImg}}" alt="{{.Guide.Title}}" width="800" height="450">
+  {{end}}
+  {{if .Guide.Summary}}
+  <p style="font-weight:600; font-size:var(--text-lg);">{{.Guide.Summary}}</p>
+  {{end}}
+  <div class="prose">
+    {{range .Guide.Blocks}}
+      {{if eq .Kind "heading"}}<h2>{{.Text}}</h2>
+      {{else if eq .Kind "paragraph"}}<p>{{.Text}}</p>
+      {{else if eq .Kind "list"}}
+        <ol>{{range .Items}}<li>{{.}}</li>{{end}}</ol>
+      {{else if eq .Kind "image"}}
+        <figure style="margin:0;"><img src="{{.ImgURL}}" alt="{{if .Text}}{{.Text}}{{else}}Ilustración del procedimiento{{end}}" loading="lazy"></figure>
+      {{end}}
+    {{end}}
+  </div>
+</article>
+{{end}}
+
+{{define "page_manuals"}}
+{{template "model_chrome" .Chrome}}
+
+<section class="stack-m">
+  <div class="chip-row" aria-label="Tipo de manual">
+    <a class="chip{{if eq .Manuals.Kind "propietario"}} chip--active{{end}}" href="/{{.Manuals.MakeSlug}}/{{.Manuals.ModelSlug}}/info/manuales">Manuales del propietario</a>
+    <a class="chip{{if eq .Manuals.Kind "taller"}} chip--active{{end}}" href="/{{.Manuals.MakeSlug}}/{{.Manuals.ModelSlug}}/info/manuales/taller-reparacion">Manuales de taller</a>
+  </div>
+
+  <h2 class="sr-only">Listado de manuales disponibles</h2>
+  {{if .Manuals.Items}}
+  <div class="grid-compact">
+    {{range .Manuals.Items}}
+    <article class="card card--interactive">
+      {{if .CoverURL}}<img class="manual-cover" src="{{.CoverURL}}" alt="Portada {{.Title}}" width="240" height="320" loading="lazy">{{end}}
+      <h3><a class="card-link" href="{{.Path}}">{{if .Year}}{{.Year}} — {{end}}{{.Title}}</a></h3>
+      {{if .Subtitle}}<p class="meta-pill">{{.Subtitle}}</p>{{end}}
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <div class="card"><p>No hay manuales disponibles en esta sección para este modelo.</p></div>
+  {{end}}
+</section>
+{{end}}
+
+{{define "page_manual_detail"}}
+{{template "model_chrome" .Chrome}}
+
+<section class="card stack-m">
+  <div class="section-head">
+    <div>
+      <h2>Manual {{.Manual.Year}} — {{.Manual.MakeName}} {{.Manual.ModelName}}</h2>
+      <p class="meta-pill">Documento oficial indexado directamente desde el repositorio de manuales.</p>
+    </div>
+    {{if .Manual.PDFURL}}
+    <a class="btn btn--primary" href="{{.Manual.PDFURL}}" target="_blank" rel="noopener noreferrer">Descargar PDF oficial</a>
+    {{end}}
+  </div>
+
+  {{if .Manual.PreviewImages}}
+  <div class="grid-compact">
+    {{range $i, $src := .Manual.PreviewImages}}
+    <img class="manual-cover" src="{{$src}}" alt="Vista previa página {{add $i 1}} del manual {{$.Manual.Year}}" width="240" height="320" loading="lazy">
+    {{end}}
+  </div>
+  {{end}}
+</section>
+{{end}}
+
+{{define "page_reviews"}}
+{{template "model_chrome" .Chrome}}
+
+<section class="kpi-strip">
+  <div class="kpi">
+    <strong>{{printf "%.1f" .Reviews.AverageStar}} / 5</strong>
+    <span>Calificación promedio</span>
+  </div>
+  <div class="kpi">
+    <strong>{{.Reviews.TotalCount}}</strong>
+    <span>Opiniones cargadas</span>
+  </div>
+</section>
+
+<section class="stack-m">
+  <h2>Opiniones recientes de propietarios</h2>
+  {{if .Reviews.Items}}
+  <div class="grid-cards">
+    {{range .Reviews.Items}}
+    <article class="card">
+      <div class="section-head">
+        <span class="stars" aria-label="{{.Stars}} de 5 estrellas">
+          {{range seq .Stars}}
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1.5l2.6 5.3 5.9.8-4.2 4.1 1 5.8L10 14.8l-5.3 2.7 1-5.8-4.2-4.1 5.9-.8L10 1.5z"/></svg>
+          {{end}}
+        </span>
+        {{if .VehicleInfo}}<span class="meta-pill">{{.VehicleInfo}}</span>{{end}}
+      </div>
+      {{if .Best}}<p><strong style="color:var(--accent);">Lo mejor:</strong> {{.Best}}</p>{{end}}
+      {{if .Worst}}<p><strong style="color:var(--danger);">Lo peor:</strong> {{.Worst}}</p>{{end}}
+      {{if .Body}}<p>{{.Body}}</p>{{end}}
+      <div class="card-footer">
+        <span>{{.Author}}{{if .DateRelative}} · {{.DateRelative}}{{end}}</span>
+        {{if .Votes}}<span class="badge" style="margin-inline-start:auto;">{{.Votes}} votos</span>{{end}}
+      </div>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <div class="card"><p>No hay opiniones registradas aún para este modelo.</p></div>
+  {{end}}
+</section>
+{{end}}
+
+{{define "page_compare"}}
+<section class="model-header">
+  <img src="{{.Compare.Logo1}}" alt="Logo de {{.Compare.Make1Name}}" width="48" height="48">
+  <div style="flex:1 1 16rem;">
+    <span class="badge badge--primary">Comparativa de confiabilidad</span>
+    <h1>{{.Compare.Make1Name}} {{.Compare.Model1Name}} vs {{.Compare.Make2Name}} {{.Compare.Model2Name}}</h1>
+    <p class="meta-pill">Incidencia relativa por subsistema basada en reportes reales ({{.Compare.TotalRows}} subsistemas).</p>
+  </div>
+  <img src="{{.Compare.Logo2}}" alt="Logo de {{.Compare.Make2Name}}" width="48" height="48">
+</section>
+
+<section class="stack-m" data-signals:cmpq="''" data-signals:cmplimit="10">
+  <div class="card stack-s">
+    <div class="search-row">
+      <label class="sr-only" for="compare-search">Filtrar subsistemas comparados</label>
+      <input id="compare-search" type="search" class="search-input"
+        placeholder="Filtrar subsistema (ej. motor, transmisión, frenos, suspensión, eléctrico)..."
+        data-bind:cmpq
+        data-on:input__debounce.150ms="@get('/sse/compare-filter?m1={{.Compare.Make1}}&d1={{.Compare.Model1}}&m2={{.Compare.Make2}}&d2={{.Compare.Model2}}')">
+      <button type="button" class="btn" data-on:click="$cmplimit = ($cmplimit === 10 ? 200 : 10); @get('/sse/compare-filter?m1={{.Compare.Make1}}&d1={{.Compare.Model1}}&m2={{.Compare.Make2}}&d2={{.Compare.Model2}}')">
+        <span data-show="$cmplimit === 10">Mostrar todos ({{.Compare.TotalRows}})</span>
+        <span data-show="$cmplimit !== 10">Vista compacta (Top 10)</span>
+      </button>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:1rem; font-size:var(--text-sm);">
+      <span><strong style="color:var(--primary);">■</strong> {{.Compare.Make1Name}} {{.Compare.Model1Name}}</span>
+      <span><strong style="color:var(--accent);">■</strong> {{.Compare.Make2Name}} {{.Compare.Model2Name}}</span>
+    </div>
+  </div>
+
+  {{template "frag_compare_groups" .CompareFrag}}
+</section>
+{{end}}
+
+{{define "page_error"}}
+<section class="alert stack-s" role="alert">
+  <h1>{{.ErrorTitle}}</h1>
+  <p>{{.ErrorMessage}}</p>
+  <div>
+    <a class="btn btn--primary" href="/">Volver al inicio</a>
+  </div>
+</section>
+{{end}}

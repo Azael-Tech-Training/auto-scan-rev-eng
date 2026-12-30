@@ -1,0 +1,1249 @@
+{
+  "generatedAt": "2026-12-06T14:24:26.900Z",
+  "runs": {
+    "live-home-desktop": {
+      "file": "live-home-desktop.json",
+      "requestedUrl": "https://www.opinautos.com/",
+      "mainDocumentUrl": "https://www.opinautos.com/",
+      "urlMatch": true,
+      "scores": {
+        "performance": 96,
+        "accessibility": 88,
+        "bestPractices": 100,
+        "seo": 75
+      },
+      "vitals": {
+        "ttfbMs": 107,
+        "fcpMs": 982,
+        "lcpMs": 1186,
+        "tbtMs": 0,
+        "cls": 0.017,
+        "speedIndexMs": 1162,
+        "ttiMs": 1199
+      },
+      "payload": {
+        "totalTransferKB": 730,
+        "totalRequests": 52,
+        "domains": 8,
+        "jsCount": 6,
+        "jsTransferKB": 273,
+        "jsDecodedKB": 843,
+        "cssCount": 2,
+        "cssDecodedKB": 184,
+        "fontCount": 2,
+        "fontTransferKB": 61,
+        "imgCount": 36,
+        "imgTransferKB": 348
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "crawlable-anchors",
+            "title": "Links are not crawlable",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.87,
+            "displayValue": "1.0 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.9,
+            "displayValue": "1.2 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.94,
+            "displayValue": "1.2 s"
+          }
+        ]
+      }
+    },
+    "live-home-mobile": {
+      "file": "live-home-mobile.json",
+      "requestedUrl": "https://www.opinautos.com/",
+      "mainDocumentUrl": "https://www.opinautos.com/",
+      "urlMatch": true,
+      "scores": {
+        "performance": 86,
+        "accessibility": 88,
+        "bestPractices": 100,
+        "seo": 75
+      },
+      "vitals": {
+        "ttfbMs": 112,
+        "fcpMs": 2372,
+        "lcpMs": 3698,
+        "tbtMs": 47,
+        "cls": 0.006,
+        "speedIndexMs": 2926,
+        "ttiMs": 4239
+      },
+      "payload": {
+        "totalTransferKB": 730,
+        "totalRequests": 52,
+        "domains": 8,
+        "jsCount": 6,
+        "jsTransferKB": 273,
+        "jsDecodedKB": 843,
+        "cssCount": 2,
+        "cssDecodedKB": 184,
+        "fontCount": 2,
+        "fontTransferKB": 61,
+        "imgCount": 36,
+        "imgTransferKB": 348
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "crawlable-anchors",
+            "title": "Links are not crawlable",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.72,
+            "displayValue": "2.4 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.58,
+            "displayValue": "3.7 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.95,
+            "displayValue": "2.9 s"
+          }
+        ]
+      }
+    },
+    "live-model-desktop": {
+      "file": "live-model-desktop.json",
+      "requestedUrl": "https://www.opinautos.com/nissan/versa",
+      "mainDocumentUrl": "https://www.opinautos.com/nissan/versa",
+      "urlMatch": true,
+      "scores": {
+        "performance": 95,
+        "accessibility": 85,
+        "bestPractices": 77,
+        "seo": 75
+      },
+      "vitals": {
+        "ttfbMs": 119,
+        "fcpMs": 1051,
+        "lcpMs": 1051,
+        "tbtMs": 0,
+        "cls": 0.02,
+        "speedIndexMs": 1577,
+        "ttiMs": 1051
+      },
+      "payload": {
+        "totalTransferKB": 1471,
+        "totalRequests": 186,
+        "domains": 27,
+        "jsCount": 43,
+        "jsTransferKB": 867,
+        "jsDecodedKB": 3529,
+        "cssCount": 5,
+        "cssDecodedKB": 212,
+        "fontCount": 4,
+        "fontTransferKB": 140,
+        "imgCount": 72,
+        "imgTransferKB": 79
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "7 cookies found"
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "crawlable-anchors",
+            "title": "Links are not crawlable",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.84,
+            "displayValue": "1.1 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.93,
+            "displayValue": "1.1 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.8,
+            "displayValue": "1.6 s"
+          }
+        ]
+      }
+    },
+    "live-model-mobile": {
+      "file": "live-model-mobile.json",
+      "requestedUrl": "https://www.opinautos.com/nissan/versa",
+      "mainDocumentUrl": "https://www.opinautos.com/nissan/versa",
+      "urlMatch": true,
+      "scores": {
+        "performance": 85,
+        "accessibility": 85,
+        "bestPractices": 77,
+        "seo": 75
+      },
+      "vitals": {
+        "ttfbMs": 130,
+        "fcpMs": 2937,
+        "lcpMs": 2937,
+        "tbtMs": 65,
+        "cls": 0,
+        "speedIndexMs": 5894,
+        "ttiMs": 10132
+      },
+      "payload": {
+        "totalTransferKB": 2996,
+        "totalRequests": 239,
+        "domains": 36,
+        "jsCount": 54,
+        "jsTransferKB": 962,
+        "jsDecodedKB": 3751,
+        "cssCount": 8,
+        "cssDecodedKB": 263,
+        "fontCount": 6,
+        "fontTransferKB": 140,
+        "imgCount": 94,
+        "imgTransferKB": 966
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "19 cookies found"
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "crawlable-anchors",
+            "title": "Links are not crawlable",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.52,
+            "displayValue": "2.9 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.8,
+            "displayValue": "2.9 s"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.99,
+            "displayValue": "70 ms"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.48,
+            "displayValue": "5.9 s"
+          }
+        ]
+      }
+    },
+    "live-defectos-desktop": {
+      "file": "live-defectos-desktop.json",
+      "requestedUrl": "https://www.opinautos.com/nissan/versa/defectos",
+      "mainDocumentUrl": "https://www.opinautos.com/nissan/versa/defectos",
+      "urlMatch": true,
+      "scores": {
+        "performance": 90,
+        "accessibility": 81,
+        "bestPractices": 77,
+        "seo": 75
+      },
+      "vitals": {
+        "ttfbMs": 111,
+        "fcpMs": 1391,
+        "lcpMs": 1391,
+        "tbtMs": 0,
+        "cls": 0.009,
+        "speedIndexMs": 1704,
+        "ttiMs": 1391
+      },
+      "payload": {
+        "totalTransferKB": 1412,
+        "totalRequests": 177,
+        "domains": 17,
+        "jsCount": 44,
+        "jsTransferKB": 856,
+        "jsDecodedKB": 3376,
+        "cssCount": 8,
+        "cssDecodedKB": 252,
+        "fontCount": 7,
+        "fontTransferKB": 184,
+        "imgCount": 70,
+        "imgTransferKB": 94
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "link-in-text-block",
+            "title": "Links rely on color to be distinguishable.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "3 cookies found"
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "crawlable-anchors",
+            "title": "Links are not crawlable",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.63,
+            "displayValue": "1.4 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.84,
+            "displayValue": "1.4 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.75,
+            "displayValue": "1.7 s"
+          }
+        ]
+      }
+    },
+    "live-defectos-mobile": {
+      "file": "live-defectos-mobile.json",
+      "requestedUrl": "https://www.opinautos.com/nissan/versa/defectos",
+      "mainDocumentUrl": "https://www.opinautos.com/nissan/versa/defectos",
+      "urlMatch": true,
+      "scores": {
+        "performance": 87,
+        "accessibility": 81,
+        "bestPractices": 77,
+        "seo": 75
+      },
+      "vitals": {
+        "ttfbMs": 108,
+        "fcpMs": 2752,
+        "lcpMs": 2752,
+        "tbtMs": 111,
+        "cls": 0,
+        "speedIndexMs": 4970,
+        "ttiMs": 9180
+      },
+      "payload": {
+        "totalTransferKB": 1655,
+        "totalRequests": 219,
+        "domains": 35,
+        "jsCount": 33,
+        "jsTransferKB": 837,
+        "jsDecodedKB": 2803,
+        "cssCount": 6,
+        "cssDecodedKB": 226,
+        "fontCount": 5,
+        "fontTransferKB": 147,
+        "imgCount": 108,
+        "imgTransferKB": 92
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "color-contrast",
+            "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "link-in-text-block",
+            "title": "Links rely on color to be distinguishable.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "14 cookies found"
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [
+          {
+            "id": "meta-description",
+            "title": "Document does not have a meta description",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "crawlable-anchors",
+            "title": "Links are not crawlable",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.58,
+            "displayValue": "2.8 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.84,
+            "displayValue": "2.8 s"
+          },
+          {
+            "id": "total-blocking-time",
+            "title": "Total Blocking Time",
+            "score": 0.97,
+            "displayValue": "110 ms"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.64,
+            "displayValue": "5.0 s"
+          }
+        ]
+      }
+    },
+    "live-fusibles-desktop": {
+      "file": "live-fusibles-desktop.json",
+      "requestedUrl": "https://www.opinautos.com/nissan/versa/info/fusibles/2026",
+      "mainDocumentUrl": "https://www.opinautos.com/nissan/versa/info/fusibles/2026",
+      "urlMatch": true,
+      "scores": {
+        "performance": 89,
+        "accessibility": 85,
+        "bestPractices": 77,
+        "seo": 85
+      },
+      "vitals": {
+        "ttfbMs": 110,
+        "fcpMs": 1421,
+        "lcpMs": 1421,
+        "tbtMs": 0,
+        "cls": 0.018,
+        "speedIndexMs": 1715,
+        "ttiMs": 1421
+      },
+      "payload": {
+        "totalTransferKB": 1672,
+        "totalRequests": 207,
+        "domains": 19,
+        "jsCount": 46,
+        "jsTransferKB": 968,
+        "jsDecodedKB": 3731,
+        "cssCount": 9,
+        "cssDecodedKB": 319,
+        "fontCount": 7,
+        "fontTransferKB": 184,
+        "imgCount": 96,
+        "imgTransferKB": 220
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "select-name",
+            "title": "Select elements do not have associated label elements.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "3 cookies found"
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [
+          {
+            "id": "crawlable-anchors",
+            "title": "Links are not crawlable",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.61,
+            "displayValue": "1.4 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.83,
+            "displayValue": "1.4 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.74,
+            "displayValue": "1.7 s"
+          }
+        ]
+      }
+    },
+    "live-fusibles-mobile": {
+      "file": "live-fusibles-mobile.json",
+      "requestedUrl": "https://www.opinautos.com/nissan/versa/info/fusibles/2026",
+      "mainDocumentUrl": "https://www.opinautos.com/nissan/versa/info/fusibles/2026",
+      "urlMatch": true,
+      "scores": {
+        "performance": 86,
+        "accessibility": 85,
+        "bestPractices": 73,
+        "seo": 85
+      },
+      "vitals": {
+        "ttfbMs": 105,
+        "fcpMs": 2684,
+        "lcpMs": 3127,
+        "tbtMs": 45,
+        "cls": 0.001,
+        "speedIndexMs": 4859,
+        "ttiMs": 10024
+      },
+      "payload": {
+        "totalTransferKB": 2451,
+        "totalRequests": 256,
+        "domains": 38,
+        "jsCount": 53,
+        "jsTransferKB": 1059,
+        "jsDecodedKB": 3809,
+        "cssCount": 8,
+        "cssDecodedKB": 314,
+        "fontCount": 6,
+        "fontTransferKB": 168,
+        "imgCount": 129,
+        "imgTransferKB": 235
+      },
+      "failing": {
+        "accessibility": [
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "link-name",
+            "title": "Links do not have a discernible name",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "select-name",
+            "title": "Select elements do not have associated label elements.",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "landmark-one-main",
+            "title": "Document does not have a main landmark.",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "bestPractices": [
+          {
+            "id": "third-party-cookies",
+            "title": "Uses third-party cookies",
+            "score": 0,
+            "displayValue": "15 cookies found"
+          },
+          {
+            "id": "errors-in-console",
+            "title": "Browser errors were logged to the console",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "inspector-issues",
+            "title": "Issues were logged in the `Issues` panel in Chrome Devtools",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "seo": [
+          {
+            "id": "crawlable-anchors",
+            "title": "Links are not crawlable",
+            "score": 0,
+            "displayValue": ""
+          },
+          {
+            "id": "image-alt",
+            "title": "Image elements do not have `[alt]` attributes",
+            "score": 0,
+            "displayValue": ""
+          }
+        ],
+        "performance": [
+          {
+            "id": "first-contentful-paint",
+            "title": "First Contentful Paint",
+            "score": 0.61,
+            "displayValue": "2.7 s"
+          },
+          {
+            "id": "largest-contentful-paint",
+            "title": "Largest Contentful Paint",
+            "score": 0.74,
+            "displayValue": "3.1 s"
+          },
+          {
+            "id": "speed-index",
+            "title": "Speed Index",
+            "score": 0.66,
+            "displayValue": "4.9 s"
+          }
+        ]
+      }
+    },
+    "local-home-desktop": {
+      "file": "local-home-desktop.json",
+      "requestedUrl": "http://127.0.0.1:8088/",
+      "mainDocumentUrl": "http://127.0.0.1:8088/",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 1,
+        "fcpMs": 202,
+        "lcpMs": 202,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 202,
+        "ttiMs": 202
+      },
+      "payload": {
+        "totalTransferKB": 71,
+        "totalRequests": 17,
+        "domains": 2,
+        "jsCount": 1,
+        "jsTransferKB": 14,
+        "jsDecodedKB": 32,
+        "cssCount": 1,
+        "cssDecodedKB": 21,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 12,
+        "imgTransferKB": 46
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-home-mobile": {
+      "file": "local-home-mobile.json",
+      "requestedUrl": "http://127.0.0.1:8088/",
+      "mainDocumentUrl": "http://127.0.0.1:8088/",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 1,
+        "fcpMs": 752,
+        "lcpMs": 752,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 752,
+        "ttiMs": 752
+      },
+      "payload": {
+        "totalTransferKB": 71,
+        "totalRequests": 17,
+        "domains": 2,
+        "jsCount": 1,
+        "jsTransferKB": 14,
+        "jsDecodedKB": 32,
+        "cssCount": 1,
+        "cssDecodedKB": 21,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 12,
+        "imgTransferKB": 46
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-model-desktop": {
+      "file": "local-model-desktop.json",
+      "requestedUrl": "http://127.0.0.1:8088/nissan/versa",
+      "mainDocumentUrl": "http://127.0.0.1:8088/nissan/versa",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 1,
+        "fcpMs": 203,
+        "lcpMs": 203,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 203,
+        "ttiMs": 203
+      },
+      "payload": {
+        "totalTransferKB": 29,
+        "totalRequests": 6,
+        "domains": 2,
+        "jsCount": 1,
+        "jsTransferKB": 14,
+        "jsDecodedKB": 32,
+        "cssCount": 1,
+        "cssDecodedKB": 21,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 1,
+        "imgTransferKB": 5
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-model-mobile": {
+      "file": "local-model-mobile.json",
+      "requestedUrl": "http://127.0.0.1:8088/nissan/versa",
+      "mainDocumentUrl": "http://127.0.0.1:8088/nissan/versa",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 1,
+        "fcpMs": 751,
+        "lcpMs": 751,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 751,
+        "ttiMs": 751
+      },
+      "payload": {
+        "totalTransferKB": 29,
+        "totalRequests": 6,
+        "domains": 2,
+        "jsCount": 1,
+        "jsTransferKB": 14,
+        "jsDecodedKB": 32,
+        "cssCount": 1,
+        "cssDecodedKB": 21,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 1,
+        "imgTransferKB": 5
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-defectos-desktop": {
+      "file": "local-defectos-desktop.json",
+      "requestedUrl": "http://127.0.0.1:8088/nissan/versa/defectos",
+      "mainDocumentUrl": "http://127.0.0.1:8088/nissan/versa/defectos",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 2,
+        "fcpMs": 203,
+        "lcpMs": 203,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 203,
+        "ttiMs": 203
+      },
+      "payload": {
+        "totalTransferKB": 36,
+        "totalRequests": 6,
+        "domains": 2,
+        "jsCount": 1,
+        "jsTransferKB": 14,
+        "jsDecodedKB": 32,
+        "cssCount": 1,
+        "cssDecodedKB": 21,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 1,
+        "imgTransferKB": 5
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-defectos-mobile": {
+      "file": "local-defectos-mobile.json",
+      "requestedUrl": "http://127.0.0.1:8088/nissan/versa/defectos",
+      "mainDocumentUrl": "http://127.0.0.1:8088/nissan/versa/defectos",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 2,
+        "fcpMs": 752,
+        "lcpMs": 752,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 752,
+        "ttiMs": 752
+      },
+      "payload": {
+        "totalTransferKB": 36,
+        "totalRequests": 6,
+        "domains": 2,
+        "jsCount": 1,
+        "jsTransferKB": 14,
+        "jsDecodedKB": 32,
+        "cssCount": 1,
+        "cssDecodedKB": 21,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 1,
+        "imgTransferKB": 5
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-fusibles-desktop": {
+      "file": "local-fusibles-desktop.json",
+      "requestedUrl": "http://127.0.0.1:8088/nissan/versa/info/fusibles/2026",
+      "mainDocumentUrl": "http://127.0.0.1:8088/nissan/versa/info/fusibles/2026",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 2,
+        "fcpMs": 205,
+        "lcpMs": 205,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 205,
+        "ttiMs": 205
+      },
+      "payload": {
+        "totalTransferKB": 46,
+        "totalRequests": 7,
+        "domains": 3,
+        "jsCount": 1,
+        "jsTransferKB": 14,
+        "jsDecodedKB": 32,
+        "cssCount": 1,
+        "cssDecodedKB": 21,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 2,
+        "imgTransferKB": 19
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    },
+    "local-fusibles-mobile": {
+      "file": "local-fusibles-mobile.json",
+      "requestedUrl": "http://127.0.0.1:8088/nissan/versa/info/fusibles/2026",
+      "mainDocumentUrl": "http://127.0.0.1:8088/nissan/versa/info/fusibles/2026",
+      "urlMatch": true,
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100
+      },
+      "vitals": {
+        "ttfbMs": 1,
+        "fcpMs": 753,
+        "lcpMs": 753,
+        "tbtMs": 0,
+        "cls": 0,
+        "speedIndexMs": 753,
+        "ttiMs": 753
+      },
+      "payload": {
+        "totalTransferKB": 46,
+        "totalRequests": 7,
+        "domains": 3,
+        "jsCount": 1,
+        "jsTransferKB": 14,
+        "jsDecodedKB": 32,
+        "cssCount": 1,
+        "cssDecodedKB": 21,
+        "fontCount": 0,
+        "fontTransferKB": 0,
+        "imgCount": 2,
+        "imgTransferKB": 19
+      },
+      "failing": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": [],
+        "performance": []
+      }
+    }
+  }
+}

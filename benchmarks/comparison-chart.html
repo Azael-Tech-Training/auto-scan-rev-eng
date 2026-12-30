@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap { display: flex; flex-direction: column; gap: 14px; }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .kpi .lbl { font-size: 11px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--success, var(--chart-2)); }
+  .kpi .sub { font-size: 11px; color: var(--muted-foreground); }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .panel-title { font-size: 14px; font-weight: 700; margin: 0; }
+  .legend { display: flex; gap: 12px; font-size: 11px; color: var(--muted-foreground); }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+  .dot-live { background: var(--destructive, var(--chart-5)); }
+  .dot-new { background: var(--success, var(--chart-2)); }
+  .chart-rows { display: flex; flex-direction: column; gap: 10px; }
+  .row { display: grid; grid-template-columns: 122px 1fr; gap: 10px; align-items: center; }
+  @media (max-width: 480px) {
+    .row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  .row-lbl { font-weight: 600; font-size: 12px; }
+  .bars { display: flex; flex-direction: column; gap: 4px; }
+  .bar-line { display: flex; align-items: center; gap: 8px; }
+  .track {
+    flex: 1;
+    height: 12px;
+    background: var(--secondary, rgba(127,127,127,0.16));
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .fill { height: 100%; border-radius: 4px; }
+  .fill-live { background: var(--destructive, var(--chart-5)); }
+  .fill-new { background: var(--success, var(--chart-2)); }
+  .num {
+    width: 78px;
+    text-align: right;
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--foreground);
+  }
+  .scores-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 520px) {
+    .scores-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .score-box {
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 10px) - 2px);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .score-box .name { font-size: 11px; font-weight: 700; color: var(--muted-foreground); }
+  .score-pair { display: flex; align-items: baseline; justify-content: space-between; font-variant-numeric: tabular-nums; }
+  .score-old { font-size: 12px; color: var(--destructive, var(--chart-5)); font-weight: 600; }
+  .score-new { font-size: 17px; color: var(--success, var(--chart-2)); font-weight: 800; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-row">
+    <div class="kpi">
+      <span class="lbl">Mobile Payload</span>
+      <span class="val">-99.0%</span>
+      <span class="sub">2,996 KB → 29 KB (Model Hub)</span>
+    </div>
+    <div class="kpi">
+      <span class="lbl">Decoded JS</span>
+      <span class="val">-99.2%</span>
+      <span class="sub">3,809 KB → 32 KB (Fuseboxes)</span>
+    </div>
+    <div class="kpi">
+      <span class="lbl">Mobile Speed Index</span>
+      <span class="val">7.8× faster</span>
+      <span class="sub">5,894 ms → 751 ms</span>
+    </div>
+    <div class="kpi">
+      <span class="lbl">Lighthouse (All 8)</span>
+      <span class="val">100 / 100</span>
+      <span class="sub">Perf · A11y · BP · SEO</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3 class="panel-title">Mobile 4G Transfer Payload (KB) — Live opinautos.com vs Go + Datastar</h3>
+      <div class="legend">
+        <span><span class="dot dot-live"></span>Live opinautos.com</span>
+        <span><span class="dot dot-new"></span>AutosScan (Go + Datastar)</span>
+      </div>
+    </div>
+    <div class="chart-rows">
+      <div class="row">
+        <div class="row-lbl">Home (/)</div>
+        <div class="bars">
+          <div class="bar-line"><div class="track"><div class="fill fill-live" style="width:24.4%"></div></div><span class="num">730 KB</span></div>
+          <div class="bar-line"><div class="track"><div class="fill fill-new" style="width:2.4%"></div></div><span class="num">71 KB</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-lbl">Model Hub</div>
+        <div class="bars">
+          <div class="bar-line"><div class="track"><div class="fill fill-live" style="width:100%"></div></div><span class="num">2,996 KB</span></div>
+          <div class="bar-line"><div class="track"><div class="fill fill-new" style="width:1.2%"></div></div><span class="num">29 KB</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-lbl">Defects (/defectos)</div>
+        <div class="bars">
+          <div class="bar-line"><div class="track"><div class="fill fill-live" style="width:55.2%"></div></div><span class="num">1,655 KB</span></div>
+          <div class="bar-line"><div class="track"><div class="fill fill-new" style="width:1.4%"></div></div><span class="num">36 KB</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-lbl">Fuseboxes 2026</div>
+        <div class="bars">
+          <div class="bar-line"><div class="track"><div class="fill fill-live" style="width:81.8%"></div></div><span class="num">2,451 KB</span></div>
+          <div class="bar-line"><div class="track"><div class="fill fill-new" style="width:1.6%"></div></div><span class="num">46 KB</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <h3 class="panel-title">Mobile 4G Speed Index (ms) &amp; Lighthouse Scores</h3>
+      <div class="legend">
+        <span><span class="dot dot-live"></span>Live (ms)</span>
+        <span><span class="dot dot-new"></span>Rebuilt (ms, local)</span>
+      </div>
+    </div>
+    <div class="chart-rows">
+      <div class="row">
+        <div class="row-lbl">Home (/)</div>
+        <div class="bars">
+          <div class="bar-line"><div class="track"><div class="fill fill-live" style="width:49.6%"></div></div><span class="num">2,926 ms</span></div>
+          <div class="bar-line"><div class="track"><div class="fill fill-new" style="width:12.8%"></div></div><span class="num">752 ms</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-lbl">Model Hub</div>
+        <div class="bars">
+          <div class="bar-line"><div class="track"><div class="fill fill-live" style="width:100%"></div></div><span class="num">5,894 ms</span></div>
+          <div class="bar-line"><div class="track"><div class="fill fill-new" style="width:12.7%"></div></div><span class="num">751 ms</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-lbl">Defects (/defectos)</div>
+        <div class="bars">
+          <div class="bar-line"><div class="track"><div class="fill fill-live" style="width:84.3%"></div></div><span class="num">4,970 ms</span></div>
+          <div class="bar-line"><div class="track"><div class="fill fill-new" style="width:12.8%"></div></div><span class="num">752 ms</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="row-lbl">Fuseboxes 2026</div>
+        <div class="bars">
+          <div class="bar-line"><div class="track"><div class="fill fill-live" style="width:82.4%"></div></div><span class="num">4,859 ms</span></div>
+          <div class="bar-line"><div class="track"><div class="fill fill-new" style="width:12.8%"></div></div><span class="num">753 ms</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scores-grid">
+      <div class="score-box">
+        <span class="name">Performance</span>
+        <div class="score-pair"><span class="score-old">85–87</span><span class="score-new">100</span></div>
+      </div>
+      <div class="score-box">
+        <span class="name">Accessibility</span>
+        <div class="score-pair"><span class="score-old">81–88</span><span class="score-new">100</span></div>
+      </div>
+      <div class="score-box">
+        <span class="name">Best Practices</span>
+        <div class="score-pair"><span class="score-old">73–100</span><span class="score-new">100</span></div>
+      </div>
+      <div class="score-box">
+        <span class="name">SEO</span>
+        <div class="score-pair"><span class="score-old">75–85</span><span class="score-new">100</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
